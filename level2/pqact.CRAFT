@@ -1,3 +1,11 @@
+# Write the start packet as a sidecar used by Apache to guide dynamic cache header
+NEXRD2	^L2-([^/]*)/(....)/([0-9][0-9][0-9][0-9][0-1][0-9][0-3][0-9])([0-2][0-9][0-5][0-9][0-5][0-9])/[0-9]+/[0-9]+/S/
+	EXEC	touch /mnt/level2/raw/\2/\2_\3_\4.bz2.inprogress
+
+# Remove the in-progress marker once the file has been fully written
+NEXRD2	^L2-([^/]*)/(....)/([0-9][0-9][0-9][0-9][0-1][0-9][0-3][0-9])([0-2][0-9][0-5][0-9][0-5][0-9])/[0-9]+/[0-9]+/E/
+	EXEC	rm -f /mnt/level2/raw/\2/\2_\3_\4.bz2.inprogress
+
 # Don't include M packets
 # 12 June 2026: Updated to match NWS nomenclature
 NEXRD2	^L2-([^/]*)/(....)/([0-9][0-9][0-9][0-9][0-1][0-9][0-3][0-9])([0-2][0-9][0-5][0-9][0-5][0-9])/[0-9]+/[0-9]+/[^LM]/
